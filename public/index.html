@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michi Palabras - Multijugador</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3597205269278004" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="pantalla-lobby" class="contenedor-principal">
+        <header>
+            <h1><span class="michi-blanco">Michi</span> <span class="games-celeste">Palabras</span> 🐾</h1>
+            <p style="color: #cbd5e1;">Ingresá a una sala para jugar</p>
+        </header>
+
+        <div class="caja-lobby">
+            <input type="text" id="input-nombre" placeholder="Tu Nombre (Ej: Campah)" maxlength="12">
+            <input type="text" id="input-sala" placeholder="Nombre de la Sala (Ej: michis)" maxlength="15">
+            <button id="btn-entrar-sala" class="btn-juego btn-verde">Entrar a la Sala</button>
+            <p id="error-lobby" style="color: #ff2a2a; font-size: 14px; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <div id="pantalla-juego" class="contenedor-principal oculto">
+        <header>
+            <h1><span class="michi-blanco">Michi</span> <span class="games-celeste">Palabras</span> 🐾</h1>
+            <p id="estado-conexion">Conectando...</p>
+        </header>
+
+        <div class="layout-juego">
+            
+            <div class="columna-juego">
+                <div class="panel-superior">
+                    <div class="marcador">
+                        <h3>🏆 Tabla de Puntos</h3>
+                        <ul id="lista-jugadores"></ul>
+                    </div>
+                    <div class="info-turno">
+                        <h2 id="texto-turno">Esperando...</h2>
+                        <p id="bolsa-contador">🎒 Fichas en bolsa: --</p>
+                    </div>
+                </div>
+
+                <div id="tablero" class="tablero-grid"></div>
+
+                <div class="zona-jugador">
+                    <div class="atril-header">
+                        <h3>Tu Atril</h3>
+                        <button id="btn-volumen" class="btn-mute">🔊 Sonido: ON</button>
+                    </div>
+                    <div id="atril" class="atril-fichas"></div>
+                </div>
+
+                <div id="contenedor-alerta">
+                    <p id="mensaje-alerta"></p>
+                </div>
+
+                <div class="controles-juego">
+                    <button id="btn-jugar" class="btn-juego btn-verde">Jugar Palabra</button>
+                    <button id="btn-cambiar" class="btn-juego btn-amarillo">Cambiar Fichas</button>
+                    <button id="btn-pasar" class="btn-juego btn-rojo">Pasar Turno</button>
+                </div>
+            </div>
+
+            <div class="columna-chat">
+                <div class="chat-header">
+                    <h3>💬 Chat de Sala</h3>
+                </div>
+                <div id="chat-mensajes"></div>
+                <div class="chat-inputs">
+                    <input type="text" id="input-chat" placeholder="Bardear acá..." maxlength="100">
+                    <button id="btn-enviar-chat">➤</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modal-fin" class="oculto">
+        <div class="contenido-modal">
+            <h2>🏆 ¡Partida Terminada! 🏆</h2>
+            <ul id="ranking-final"></ul>
+            <p>El ganador se lleva los puntos de las fichas sobrantes de los demás.</p>
+            <button id="btn-reiniciar" class="btn-juego btn-verde">Volver al Menú</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="cliente.js"></script>
+</body>
+</html>
