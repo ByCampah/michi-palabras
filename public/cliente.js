@@ -6,10 +6,10 @@ const sonidoError = new Audio('/sonidos/error.mp3');
 const sonidoTurno = new Audio('/sonidos/turno.mp3');
 const sonidoChat = new Audio('/sonidos/chat.mp3');
 
-let estaMutado = false; // Variable de control de volumen
+let estaMutado = false; 
 
 function reproducirSonido(audio) {
-    if (estaMutado) return; // Si está mutado, frena el sonido antes de sonar
+    if (estaMutado) return; 
     audio.currentTime = 0; 
     audio.play().catch(e => console.log("Sonido bloqueado por el navegador."));
 }
@@ -19,6 +19,8 @@ const pantallaLobby = document.getElementById('pantalla-lobby');
 const inputNombre = document.getElementById('input-nombre');
 const inputSala = document.getElementById('input-sala');
 const btnEntrarSala = document.getElementById('btn-entrar-sala');
+const btnJugarIA = document.getElementById('btn-jugar-ia'); // NUEVO: Botón IA
+const selectDificultad = document.getElementById('select-dificultad'); // NUEVO: Select dificultad
 const errorLobby = document.getElementById('error-lobby');
 
 const pantallaJuego = document.getElementById('pantalla-juego');
@@ -28,7 +30,7 @@ const atril = document.getElementById('atril');
 const btnJugar = document.getElementById('btn-jugar');
 const btnCambiar = document.getElementById('btn-cambiar'); 
 const btnPasar = document.getElementById('btn-pasar');
-const btnVolumen = document.getElementById('btn-volumen'); // Botón mute
+const btnVolumen = document.getElementById('btn-volumen'); 
 
 const listaJugadores = document.getElementById('lista-jugadores');
 const textoTurno = document.getElementById('texto-turno');
@@ -41,7 +43,6 @@ const chatMensajes = document.getElementById('chat-mensajes');
 
 let miTurno = false; 
 
-// --- LÓGICA DEL BOTÓN MUTE ---
 btnVolumen.addEventListener('click', () => {
     estaMutado = !estaMutado;
     if (estaMutado) {
@@ -53,6 +54,7 @@ btnVolumen.addEventListener('click', () => {
     }
 });
 
+// EVENTO MULTIJUGADOR CLÁSICO
 btnEntrarSala.addEventListener('click', () => {
     const nombre = inputNombre.value.trim();
     const sala = inputSala.value.trim();
@@ -62,13 +64,41 @@ btnEntrarSala.addEventListener('click', () => {
         reproducirSonido(sonidoError);
         return;
     }
-    socket.emit('unirse-sala', { nombre: nombre, sala: sala });
+    socket.emit('unirse-sala', { nombre: nombre, sala: sala, modoIA: false });
+});
+
+// NUEVO: EVENTO PARA JUGAR CONTRA LA PC
+btnJugarIA.addEventListener('click', () => {
+    const nombre = inputNombre.value.trim();
+    const dif = selectDificultad.value;
+
+    if (!nombre) {
+        errorLobby.innerText = "Tenés que poner tu nombre para desafiar a la PC.";
+        reproducirSonido(sonidoError);
+        return;
+    }
+
+    // Generamos un código de sala ramdon secreto para la partida vs PC
+    const salaSecretaPC = "BOT-" + Math.floor(Math.random() * 10000);
+    
+    socket.emit('unirse-sala', { 
+        nombre: nombre, 
+        sala: salaSecretaPC, 
+        modoIA: true, 
+        dificultad: dif 
+    });
 });
 
 socket.on('sala-unida', (datos) => {
     pantallaLobby.classList.add('oculto');
     pantallaJuego.classList.remove('oculto');
-    estadoConexion.innerText = `🟢 Sala: ${datos.sala}`;
+    
+    // Si es una sala contra el bot, lo aclaramos en la UI
+    if (datos.sala.startsWith("BOT-")) {
+        estadoConexion.innerText = `🤖 Modo Solitario vs PC`;
+    } else {
+        estadoConexion.innerText = `🟢 Sala: ${datos.sala}`;
+    }
 
     if (datos.tablero) {
         datos.tablero.forEach(ficha => {
@@ -109,10 +139,10 @@ socket.on('nuevo-mensaje-chat', (datos) => {
         reproducirSonido(sonidoChat);
     }
     
-    if (datos.id === 'sistema') {
-        divMsj.style.color = '#888';
+    if (datos.id === 'sistema' || datos.id === 'bot') {
+        divMsj.style.color = '#ffaa00';
         divMsj.style.fontStyle = 'italic';
-        divMsj.innerHTML = datos.texto;
+        divMsj.innerHTML = `<strong>${datos.nombre}</strong> ${datos.texto}`;
     } else {
         divMsj.innerHTML = `<strong>${datos.nombre}</strong> ${datos.texto}`;
     }
@@ -403,14 +433,16 @@ btnPasar.addEventListener('click', () => {
 socket.on('actualizar-tablero', (fichasJugadas) => {
     fichasJugadas.forEach(ficha => {
         const casillero = document.getElementById(`celda-${ficha.posicion}`);
-        casillero.innerHTML = ''; 
-        const divFichaFija = document.createElement('div');
-        divFichaFija.classList.add('ficha', 'ficha-fija');
-        divFichaFija.innerHTML = `${ficha.letra}<span class="puntos-ficha">${ficha.puntos}</span>`;
-        divFichaFija.draggable = false; 
-        divFichaFija.dataset.letra = ficha.letra;
-        divFichaFija.dataset.puntos = ficha.puntos;
-        casillero.appendChild(divFichaFija);
+        if(casillero) {
+            casillero.innerHTML = ''; 
+            const divFichaFija = document.createElement('div');
+            divFichaFija.classList.add('ficha', 'ficha-fija');
+            divFichaFija.innerHTML = `${ficha.letra}<span class="puntos-ficha">${ficha.puntos}</span>`;
+            divFichaFija.draggable = false; 
+            divFichaFija.dataset.letra = ficha.letra;
+            divFichaFija.dataset.puntos = ficha.puntos;
+            casillero.appendChild(divFichaFija);
+        }
     });
 });
 

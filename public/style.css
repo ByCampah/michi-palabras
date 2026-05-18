@@ -612,3 +612,52 @@ h1 { font-size: 32px; letter-spacing: 2px; margin-bottom: 5px; text-align: cente
     text-shadow: 0 0 5px rgba(255, 0, 127, 0.3);
     line-height: 1.8; /* Le da un aire más estético al salto de línea */
 }
+/* --- NUEVOS ESTILOS PARA EL MODO CONTRA LA PC --- */
+.seccion-lobby-modo {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #232d42;
+    text-align: left;
+    margin-top: 5px;
+}
+
+.seccion-lobby-modo h4 {
+    font-size: 13px;
+    color: #00d2ff;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.separador-lobby {
+    color: #6272a4;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.select-neon {
+    width: 100%;
+    padding: 12px;
+    background: #05050a;
+    border: 1px solid #3a4766;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 12px;
+    text-align-last: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.select-neon:focus {
+    border-color: #ffaa00;
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.3);
+}
+
+.select-neon option {
+    background: #0f121d;
+    color: white;
+}

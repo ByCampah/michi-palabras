@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michi Palabras - Multijugador</title>
+    <title>Michi Palabras - Multijugador & IA</title>
     <link rel="stylesheet" href="style.css">
     
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3597205269278004" crossorigin="anonymous"></script>
@@ -13,14 +13,31 @@
     <div id="pantalla-lobby" class="contenedor-principal">
         <header>
             <h1><span class="michi-blanco">Michi</span> <span class="games-celeste">Palabras</span> 🐾</h1>
-            <p style="color: #cbd5e1;">Ingresá a una sala para jugar</p>
+            <p style="color: #cbd5e1;">Elegí cómo querés jugar hoy</p>
         </header>
 
         <div class="caja-lobby">
             <input type="text" id="input-nombre" placeholder="Tu Nombre (Ej: Campah)" maxlength="12">
-            <input type="text" id="input-sala" placeholder="Nombre de la Sala (Ej: michis)" maxlength="15">
-            <button id="btn-entrar-sala" class="btn-juego btn-verde">Entrar a la Sala</button>
-            <p id="error-lobby" style="color: #ff2a2a; font-size: 14px; margin-top: 10px;"></p>
+            
+            <div class="seccion-lobby-modo">
+                <h4>👥 Modo Multijugador</h4>
+                <input type="text" id="input-sala" placeholder="Nombre de la Sala (Ej: michis)" maxlength="15">
+                <button id="btn-entrar-sala" class="btn-juego btn-verde">Entrar a la Sala</button>
+            </div>
+
+            <div class="separador-lobby">ó</div>
+
+            <div class="seccion-lobby-modo">
+                <h4>🤖 Desafiar a la PC</h4>
+                <select id="select-dificultad" class="select-neon">
+                    <option value="FACIL">Michi Bebé (Fácil)</option>
+                    <option value="MEDIO" selected>Michi de la calle (Medio)</option>
+                    <option value="DIFICIL">Michi Ingeniero (Difícil)</option>
+                </select>
+                <button id="btn-jugar-ia" class="btn-juego btn-amarillo">Jugar Solo vs PC</button>
+            </div>
+            
+            <p id="error-lobby" style="color: #ff2a2a; font-size: 14px; margin-top: 5px;"></p>
         </div>
     </div>
 
@@ -31,7 +48,7 @@
         </header>
 
         <div class="layout-juego">
-
+            
             <div class="columna-dedicatoria">
                 <div class="caja-dedicatoria">
                     <p>✨ Dedicado <br> a <br> Gaby y Lucas ✨</p>
